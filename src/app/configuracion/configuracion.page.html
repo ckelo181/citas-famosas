@@ -1,0 +1,33 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/inicio"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Configuración</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Opciones de la Aplicación</ion-card-title>
+    </ion-card-header>
+    
+    <ion-card-content>
+    <ion-list>
+    <ion-item>
+      <ion-icon name="trash" slot="start" color="danger"></ion-icon>
+      <ion-label>
+        <h2>Permitir borrar en inicio</h2>
+        <p>¿Desea poder borrar citas en el inicio (frase aleatoria)?</p>
+      </ion-label>
+      <ion-toggle 
+        [(ngModel)]="permitirBorrar"
+        (ionChange)="cambiarConfiguracionBorrar($event)">
+      </ion-toggle>
+    </ion-item>
+
+  </ion-list>
+</ion-card-content>
+    

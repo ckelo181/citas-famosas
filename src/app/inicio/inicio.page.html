@@ -1,0 +1,77 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Cita del Día</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/gestion-citas">
+        <ion-icon name="list"></ion-icon>
+      </ion-button>
+      <ion-button routerLink="/configuracion">
+        <ion-icon name="settings"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  
+  <div *ngIf="cargando" class="contenedor-carga">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Cargando citas...</p>
+  </div>
+
+  <div *ngIf="!cargando" class="contenedor-cita">
+    <ion-card *ngIf="citaActual" class="cita-card">
+      <ion-card-header>
+        <div class="header-content">
+          <ion-icon name="chatbox-ellipses" color="primary" class="icono-grande"></ion-icon>
+          
+         
+          <ion-badge *ngIf="esDeAPI()" color="success" class="badge-origen">
+            <ion-icon name="cloud-outline"></ion-icon>
+            API
+          </ion-badge>
+          <ion-badge *ngIf="!esDeAPI()" color="secondary" class="badge-origen">
+            <ion-icon name="phone-portrait-outline"></ion-icon>
+            Local
+          </ion-badge>
+        </div>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <p class="frase">"{{ citaActual.frase }}"</p>
+        <p class="autor">- {{ citaActual.autor }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card *ngIf="!citaActual">
+      <ion-card-content class="ion-text-center">
+        <p>No hay citas disponibles</p>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="botones-accion">
+      <ion-button expand="block" (click)="obtenerNuevaCita()" color="primary">
+        <ion-icon slot="start" name="refresh"></ion-icon>
+        Nueva Cita
+      </ion-button>
+
+      
+      <ion-button 
+        *ngIf="permiteBorrar && citaActual && !esDeAPI()" 
+        expand="block" 
+        (click)="eliminarCitaActual()" 
+        color="danger">
+        <ion-icon slot="start" name="trash"></ion-icon>
+        Eliminar Cita
+      </ion-button>
+
+      
+      <ion-card *ngIf="esDeAPI()" class="info-card">
+        <ion-card-content class="ion-text-center">
+          <ion-icon name="information-circle" color="primary"></ion-icon>
+          <p><small>Esta cita proviene de internet y no puede ser eliminada</small></p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,99 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/inicio"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Gestión de Citas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  
+  <ion-button expand="block" (click)="toggleFormulario()" color="success">
+    <ion-icon slot="start" [name]="mostrarFormulario ? 'close' : 'add'"></ion-icon>
+    {{ mostrarFormulario ? 'Cancelar' : 'Agregar Nueva Cita' }}
+  </ion-button>
+
+  <ion-card *ngIf="mostrarFormulario">
+    <ion-card-header>
+      <ion-card-title>Nueva Cita</ion-card-title>
+    </ion-card-header>
+    
+    <ion-card-content>
+      <form [formGroup]="formularioCita" (ngSubmit)="agregarCita()">
+        
+        <ion-item>
+          <ion-label position="stacked">Frase *</ion-label>
+          <ion-textarea 
+            formControlName="frase" 
+            placeholder="Ingrese la frase de la cita"
+            rows="3">
+          </ion-textarea>
+        </ion-item>
+        
+        <div class="mensaje-error" *ngIf="frase?.invalid && (frase?.dirty || frase?.touched)">
+          <ion-text color="danger" *ngIf="frase?.errors?.['required']">
+            <small>La frase es obligatoria</small>
+          </ion-text>
+          <ion-text color="danger" *ngIf="frase?.errors?.['minlength']">
+            <small>La frase debe tener al menos 5 caracteres</small>
+          </ion-text>
+        </div>
+
+        <ion-item>
+          <ion-label position="stacked">Autor *</ion-label>
+          <ion-input 
+            formControlName="autor" 
+            placeholder="Ingrese el nombre del autor">
+          </ion-input>
+        </ion-item>
+        
+        <div class="mensaje-error" *ngIf="autor?.invalid && (autor?.dirty || autor?.touched)">
+          <ion-text color="danger" *ngIf="autor?.errors?.['required']">
+            <small>El autor es obligatorio</small>
+          </ion-text>
+          <ion-text color="danger" *ngIf="autor?.errors?.['minlength']">
+            <small>El autor debe tener al menos 2 caracteres</small>
+          </ion-text>
+        </div>
+
+        <ion-button 
+          expand="block" 
+          type="submit" 
+          [disabled]="formularioCita.invalid"
+          class="ion-margin-top">
+          <ion-icon slot="start" name="save"></ion-icon>
+          Guardar Cita
+        </ion-button>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <div class="lista-citas">
+    <h2>Citas Guardadas ({{ citas.length }})</h2>
+    
+    <ion-card *ngFor="let cita of citas" class="cita-item">
+      <ion-card-content>
+        <p class="frase">"{{ cita.frase }}"</p>
+        <p class="autor">- {{ cita.autor }}</p>
+        
+        <ion-button 
+          expand="block" 
+          color="danger" 
+          (click)="confirmarEliminar(cita)">
+          <ion-icon slot="start" name="trash"></ion-icon>
+          Eliminar
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card *ngIf="citas.length === 0">
+      <ion-card-content class="ion-text-center">
+        <ion-icon name="book-outline" style="font-size: 48px; color: #ccc;"></ion-icon>
+        <p>No hay citas guardadas</p>
+        <p><small>Agrega tu primera cita usando el botón de arriba</small></p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+</ion-content>
